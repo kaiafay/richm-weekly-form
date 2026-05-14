@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekly Check-In Form - RichM Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #67899d;
+        --surface: #fffdf9;
+        --surface-2: #eef4f7;
+        --blue: #4a7fa5;
+        --blue-light: #ebf2f7;
+        --blue-mid: #c8dce9;
+        --text: #1d252b;
+        --text-muted: #61717b;
+        --border: #c9d7de;
+        --radius: 10px;
+        --radius-lg: 16px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 400;
+        min-height: 100vh;
+        padding: 48px 20px 80px;
+      }
+
+      .wrapper {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+
+      .header-eyebrow {
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--blue-light);
+        margin-bottom: 12px;
+      }
+
+      .header h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 500;
+        line-height: 1.1;
+        color: var(--surface);
+        margin-bottom: 16px;
+      }
+
+      .header p {
+        font-size: 15px;
+        color: rgba(255, 253, 249, 0.82);
+        line-height: 1.6;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      .divider {
+        width: 48px;
+        height: 2px;
+        background: var(--blue-light);
+        margin: 20px auto 0;
+        border-radius: 2px;
+      }
+
+      .card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        padding: 36px;
+        margin-bottom: 20px;
+      }
+
+      .card-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 24px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      @media (max-width: 520px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          margin-bottom: 16px;
+        }
+
+        .grid-2 .field {
+          margin-bottom: 0;
+        }
+
+        .grid-2:last-child {
+          margin-bottom: 0;
+        }
+
+        .card {
+          padding: 24px;
+        }
+
+        .card--spaced-mobile > .field {
+          margin-bottom: 22px;
+        }
+
+        .card--spaced-mobile .grid-2 {
+          gap: 22px;
+          margin-bottom: 22px;
+        }
+
+        .card--spaced-mobile .grid-2 .field {
+          margin-bottom: 0;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+
+      .field:last-child {
+        margin-bottom: 0;
+      }
+
+      label {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      label .req {
+        color: var(--blue);
+        margin-left: 2px;
+      }
+
+      .field-error,
+      .form-error {
+        font-size: 12px;
+        line-height: 1.4;
+        color: #8f6363;
+      }
+
+      .field-error {
+        margin: 0;
+      }
+
+      .form-error {
+        margin: 12px 0 0;
+        text-align: center;
+      }
+
+      .form-error[hidden] {
+        display: none;
+      }
+
+      .field.is-invalid
+        :is(
+          input:not([type="radio"]),
+          textarea,
+          select,
+          .custom-select-trigger
+        ) {
+        border-color: #c89999;
+      }
+
+      .field.is-invalid
+        :is(
+          input:not([type="radio"]),
+          textarea,
+          select,
+          .custom-select-trigger
+        ):focus {
+        box-shadow: 0 0 0 3px rgba(201, 153, 153, 0.16);
+      }
+
+      input[type="text"],
+      input[type="number"],
+      textarea,
+      select {
+        background: #f6f8f8;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        color: var(--text);
+        width: 100%;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(49, 95, 127, 0.14);
+      }
+
+      textarea {
+        resize: none;
+        overflow-y: hidden;
+        min-height: 88px;
+        line-height: 1.5;
+      }
+
+      .select-wrap {
+        position: relative;
+      }
+
+      .select-wrap::after {
+        content: "";
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid var(--text-muted);
+        pointer-events: none;
+      }
+
+      .custom-select.select-wrap::after {
+        display: none;
+      }
+
+      .custom-select-native {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        pointer-events: none;
+      }
+
+      .custom-select-trigger {
+        position: relative;
+        width: 100%;
+        text-align: left;
+        background: #f6f8f8;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 12px 42px 12px 14px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        color: var(--text);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.15s ease,
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .custom-select-trigger.is-placeholder {
+        color: var(--text-muted);
+      }
+
+      .custom-select-trigger::after {
+        content: "";
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid var(--text-muted);
+        pointer-events: none;
+        transition: transform 0.22s ease;
+      }
+
+      .custom-select.open .custom-select-trigger::after {
+        transform: translateY(-50%) rotate(180deg);
+      }
+
+      .custom-select.open .custom-select-trigger,
+      .custom-select-trigger:focus-visible {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(49, 95, 127, 0.14);
+      }
+
+      .custom-select-trigger:active {
+        background: var(--surface-2);
+      }
+
+      .custom-select-list {
+        position: absolute;
+        z-index: 20;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 6px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: 0 10px 28px rgba(13, 34, 48, 0.16);
+        max-height: 240px;
+        overflow: hidden;
+        transform-origin: top center;
+        opacity: 0;
+        visibility: hidden;
+        transform: scaleY(0.96);
+        pointer-events: none;
+        transition:
+          opacity 0.22s ease,
+          transform 0.24s cubic-bezier(0.2, 0, 0, 1),
+          visibility 0s linear 0.24s;
+      }
+
+      .custom-select-options {
+        max-height: 228px;
+        margin: 0;
+        padding: 0 2px 0 0;
+        list-style: none;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--blue) transparent;
+      }
+
+      .custom-select-options::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .custom-select-options::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .custom-select-options::-webkit-scrollbar-thumb {
+        background-color: var(--blue);
+        border-radius: 999px;
+        border: 1px solid transparent;
+        background-clip: content-box;
+      }
+
+      .custom-select.open .custom-select-list {
+        opacity: 1;
+        visibility: visible;
+        transform: scaleY(1);
+        pointer-events: auto;
+        transition:
+          opacity 0.22s ease,
+          transform 0.24s cubic-bezier(0.2, 0, 0, 1),
+          visibility 0s;
+      }
+
+      .custom-select-option {
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 15px;
+        color: var(--text);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .custom-select-option:hover,
+      .custom-select-option.is-focused,
+      .custom-select-option.is-selected {
+        background: var(--blue-light);
+        color: var(--blue);
+      }
+
+      .custom-select-option.is-selected {
+        font-weight: 500;
+      }
+
+      .custom-select-option.is-placeholder-option {
+        color: var(--text-muted);
+      }
+
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .pill-group input[type="radio"] {
+        display: none;
+      }
+
+      .pill-group label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        padding: 8px 18px;
+        border-radius: 100px;
+        border: 1.5px solid var(--border);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.18s,
+          border-color 0.18s,
+          color 0.18s;
+        background: #f6f8f8;
+      }
+
+      .pill-group input[type="radio"]:checked + label {
+        background: var(--blue-light);
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+
+      .pill-group label:hover {
+        border-color: var(--blue-mid);
+        color: var(--text);
+      }
+
+      .pill-group label:active {
+        background: var(--surface-2);
+        border-color: var(--blue-mid);
+      }
+
+      .step-stage {
+        position: relative;
+        overflow: visible;
+      }
+
+      .form-step {
+        display: none;
+        min-height: clamp(280px, 38vh, 380px);
+        margin-bottom: 0;
+        backface-visibility: hidden;
+      }
+
+      .form-step.is-active {
+        display: block;
+        animation: stepIn 0.36s cubic-bezier(0.4, 0, 0.2, 1) both;
+      }
+
+      .form-step.is-active.from-prev {
+        animation-name: stepInFromLeft;
+      }
+
+      .step-nav {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .step-nav-btn {
+        width: 104px;
+        height: 46px;
+        padding: 0;
+        background: #f6f8f8;
+        color: var(--blue);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.2s,
+          opacity 0.2s,
+          transform 0.1s;
+      }
+
+      .step-nav-btn:hover {
+        background: var(--blue-light);
+      }
+
+      .step-nav-btn:active {
+        background: var(--blue-mid);
+        transform: scale(0.992);
+      }
+
+      .step-nav-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.48;
+      }
+
+      .step-indicator {
+        color: rgba(255, 253, 249, 0.82);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-align: center;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .submit-btn {
+        width: 104px;
+        height: 46px;
+        padding: 0;
+        background: #f6f8f8;
+        color: var(--blue);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+        margin-top: 0;
+      }
+
+      .submit-btn[hidden] {
+        display: none;
+      }
+
+      .submit-btn:hover {
+        background: var(--blue-light);
+      }
+
+      .submit-btn:active {
+        background: var(--blue-mid);
+        transform: scale(0.992);
+      }
+
+      .step-actions {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .success-msg {
+        display: none;
+        text-align: center;
+        padding: 48px 32px;
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+      }
+
+      .success-msg.is-visible {
+        display: block;
+      }
+
+      .success-msg h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        font-weight: 500;
+        margin-bottom: 12px;
+      }
+
+      .success-msg p {
+        color: var(--text-muted);
+        font-size: 15px;
+      }
+
+      .form-note {
+        text-align: center;
+        font-size: 12px;
+        color: rgba(255, 253, 249, 0.72);
+        margin-top: 16px;
+      }
+
+      #checkInForm.is-hidden {
+        display: none;
+      }
+
+      @keyframes stepIn {
+        from {
+          transform: translateX(10px);
+        }
+
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes stepInFromLeft {
+        from {
+          transform: translateX(-10px);
+        }
+
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .custom-select-list,
+        .custom-select-trigger::after,
+        .submit-btn,
+        .step-nav-btn {
+          transition: none;
+        }
+
+        .submit-btn:active,
+        .step-nav-btn:active {
+          transform: none;
+        }
+
+        .form-step.is-active,
+        .form-step.is-active.from-prev {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .form-step {
+          min-height: clamp(300px, 46vh, 420px);
+        }
+
+        .step-nav {
+          margin-top: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="header">
+        <p class="header-eyebrow">RichM Digital</p>
+        <h1>Weekly Check-In</h1>
+        <p>
+          Share what changed this week so your plan can stay aligned with your
+          progress, recovery, and current routine.
+        </p>
+        <div class="divider"></div>
+      </div>
+
+      <form
+        id="checkInForm"
+        action="https://formspree.io/f/xykoqwdl"
+        method="POST"
+        novalidate
+      >
+        <div class="step-stage">
+          <div class="card form-step is-active">
+            <div class="card-title">Your Details</div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="clientName">Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="clientName"
+                  name="Name"
+                  placeholder="Jane Smith"
+                  autocomplete="name"
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="field">
+                <label for="currentWeight"
+                  >Current weight <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="currentWeight"
+                  name="Current Weight"
+                  placeholder="e.g. 145.2"
+                  inputmode="decimal"
+                  aria-required="true"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--spaced-mobile form-step">
+            <div class="card-title">Nutrition</div>
+
+            <div class="field">
+              <label for="currentDiet">Current diet</label>
+              <textarea
+                id="currentDiet"
+                name="Current Diet"
+                placeholder="Describe your current diet, adherence, notable meals, or any changes this week"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="card card--spaced-mobile form-step">
+            <div class="card-title">Nutrition</div>
+            <div class="field">
+              <label for="supplements">Current supplements / medications</label>
+              <textarea
+                id="supplements"
+                name="Current Supplements Medications"
+                placeholder="List supplements, medications, dose changes, or 'none'"
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label>Current hunger</label>
+              <div class="pill-group">
+                <input
+                  type="radio"
+                  name="Current Hunger"
+                  id="hunger1"
+                  value="1"
+                />
+                <label for="hunger1">1</label>
+                <input
+                  type="radio"
+                  name="Current Hunger"
+                  id="hunger2"
+                  value="2"
+                />
+                <label for="hunger2">2</label>
+                <input
+                  type="radio"
+                  name="Current Hunger"
+                  id="hunger3"
+                  value="3"
+                />
+                <label for="hunger3">3</label>
+                <input
+                  type="radio"
+                  name="Current Hunger"
+                  id="hunger4"
+                  value="4"
+                />
+                <label for="hunger4">4</label>
+                <input
+                  type="radio"
+                  name="Current Hunger"
+                  id="hunger5"
+                  value="5"
+                />
+                <label for="hunger5">5</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--spaced-mobile form-step">
+            <div class="card-title">Training & Recovery</div>
+
+            <div class="field">
+              <label for="cardio">Cardio</label>
+              <textarea
+                id="cardio"
+                name="Cardio"
+                placeholder="What cardio did you complete this week? Include days, duration, intensity, or missed sessions"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="card card--spaced-mobile form-step">
+            <div class="card-title">Training & Recovery</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Overall sleep quality</label>
+                <div class="select-wrap">
+                  <select name="Overall Sleep Quality">
+                    <option value="">Select</option>
+                    <option>Poor</option>
+                    <option>Fair</option>
+                    <option>Good</option>
+                    <option>Great</option>
+                    <option>Excellent</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Recovery</label>
+                <div class="select-wrap">
+                  <select name="Recovery">
+                    <option value="">Select</option>
+                    <option>Poor</option>
+                    <option>Fair</option>
+                    <option>Good</option>
+                    <option>Great</option>
+                    <option>Excellent</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Energy levels</label>
+              <div class="pill-group">
+                <input
+                  type="radio"
+                  name="Energy Levels"
+                  id="energy1"
+                  value="1"
+                />
+                <label for="energy1">1</label>
+                <input
+                  type="radio"
+                  name="Energy Levels"
+                  id="energy2"
+                  value="2"
+                />
+                <label for="energy2">2</label>
+                <input
+                  type="radio"
+                  name="Energy Levels"
+                  id="energy3"
+                  value="3"
+                />
+                <label for="energy3">3</label>
+                <input
+                  type="radio"
+                  name="Energy Levels"
+                  id="energy4"
+                  value="4"
+                />
+                <label for="energy4">4</label>
+                <input
+                  type="radio"
+                  name="Energy Levels"
+                  id="energy5"
+                  value="5"
+                />
+                <label for="energy5">5</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--spaced-mobile form-step">
+            <div class="card-title">Training & Recovery</div>
+            <div class="field">
+              <label for="gymPerformance">Gym performance</label>
+              <textarea
+                id="gymPerformance"
+                name="Gym Performance"
+                placeholder="How did training feel? Note strength, performance, motivation, and any pain or limitations"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="card card--spaced-mobile form-step">
+            <div class="card-title">Reflection</div>
+
+            <div class="field">
+              <label for="overallFeel">Overall feel</label>
+              <textarea
+                id="overallFeel"
+                name="Overall Feel"
+                placeholder="How did you feel physically and mentally this week?"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="card card--spaced-mobile form-step">
+            <div class="card-title">Reflection</div>
+            <div class="field">
+              <label for="feedback">Questions or feedback</label>
+              <textarea
+                id="feedback"
+                name="Questions Or Feedback"
+                placeholder="Questions, concerns, wins, or anything you want reviewed"
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="weeklyGoal">Weekly goal</label>
+              <textarea
+                id="weeklyGoal"
+                name="Weekly Goal"
+                placeholder="What is your main focus for the coming week?"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="step-nav" aria-label="Form section navigation">
+            <button
+              type="button"
+              class="step-nav-btn"
+              id="backBtn"
+              aria-label="Previous section"
+            >
+              &larr;
+            </button>
+            <div class="step-indicator" id="stepIndicator" aria-live="polite">
+              1 of 8
+            </div>
+            <div class="step-actions">
+              <button
+                type="button"
+                class="step-nav-btn"
+                id="nextBtn"
+                aria-label="Next section"
+              >
+                &rarr;
+              </button>
+              <button type="submit" class="submit-btn" hidden>Submit</button>
+            </div>
+          </div>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <p class="form-note">
+          Your responses are confidential and used only to support your coaching
+          plan.
+        </p>
+      </form>
+
+      <div class="success-msg" id="successMsg">
+        <h2>Check-in received.</h2>
+        <p>Your weekly update has been submitted.</p>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("checkInForm");
+      const nameInput = document.getElementById("clientName");
+      const weightInput = document.getElementById("currentWeight");
+      const formError = document.getElementById("formError");
+      const successMsg = document.getElementById("successMsg");
+      const submitBtn = form.querySelector(".submit-btn");
+      const steps = Array.from(form.querySelectorAll(".form-step"));
+      const backBtn = document.getElementById("backBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const stepIndicator = document.getElementById("stepIndicator");
+      let currentStep = 0;
+
+      function clearFieldError(field) {
+        if (!field) return;
+        field.classList.remove("is-invalid");
+        field
+          .querySelectorAll(".field-error")
+          .forEach((error) => error.remove());
+      }
+
+      function clearFormError() {
+        if (!formError) return;
+        formError.textContent = "";
+        formError.hidden = true;
+      }
+
+      function setFormError(message) {
+        if (!formError) return;
+        formError.textContent = message;
+        formError.hidden = false;
+        formError.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function clearFieldAndFormError(field) {
+        clearFieldError(field);
+        clearFormError();
+      }
+
+      function failSubmit(message) {
+        submitBtn.disabled = false;
+        setFormError(message);
+      }
+
+      function resizeAutoTextarea(textarea) {
+        textarea.style.height = "auto";
+        textarea.style.height = `${textarea.scrollHeight}px`;
+      }
+
+      function initAutoTextareas() {
+        const autoTextareas = document.querySelectorAll(
+          "#checkInForm textarea",
+        );
+
+        autoTextareas.forEach((textarea) => {
+          const resize = () => resizeAutoTextarea(textarea);
+          textarea.addEventListener("input", resize);
+          resize();
+        });
+
+        window.addEventListener("resize", () => {
+          autoTextareas.forEach(resizeAutoTextarea);
+        });
+      }
+
+      // Keeps select styling consistent with the form while preserving native form submission.
+      function initCustomSelects() {
+        const customSelects = [];
+
+        function closeCustomSelect(customSelect) {
+          customSelect.wrap.classList.remove("open");
+          customSelect.trigger.setAttribute("aria-expanded", "false");
+          customSelect.list.setAttribute("aria-hidden", "true");
+        }
+
+        function closeAllCustomSelects(except) {
+          customSelects.forEach((customSelect) => {
+            if (customSelect !== except) closeCustomSelect(customSelect);
+          });
+        }
+
+        document.querySelectorAll(".select-wrap select").forEach((select) => {
+          const wrap = select.parentElement;
+          wrap.classList.add("custom-select");
+          select.classList.add("custom-select-native");
+          select.tabIndex = -1;
+
+          const trigger = document.createElement("button");
+          trigger.type = "button";
+          trigger.className = "custom-select-trigger";
+          trigger.setAttribute("aria-haspopup", "listbox");
+
+          const list = document.createElement("div");
+          list.className = "custom-select-list";
+
+          const optionsList = document.createElement("ul");
+          optionsList.className = "custom-select-options";
+          optionsList.setAttribute("role", "listbox");
+
+          const options = Array.from(select.options).map((option) => {
+            const item = document.createElement("li");
+            item.className = "custom-select-option";
+            item.setAttribute("role", "option");
+            item.dataset.value = option.value;
+            item.textContent = option.text;
+            if (!option.value) item.classList.add("is-placeholder-option");
+            optionsList.appendChild(item);
+            return item;
+          });
+
+          list.appendChild(optionsList);
+
+          const customSelect = {
+            wrap,
+            select,
+            trigger,
+            list,
+            optionsList,
+            options,
+          };
+          customSelects.push(customSelect);
+
+          function refreshCustomSelect() {
+            const selectedOption = select.options[select.selectedIndex];
+            const isPlaceholder = !select.value;
+
+            trigger.textContent = selectedOption ? selectedOption.text : "";
+            trigger.classList.toggle("is-placeholder", isPlaceholder);
+
+            options.forEach((item) => {
+              const isSelected = item.dataset.value === select.value;
+              item.classList.toggle("is-selected", isSelected);
+              item.setAttribute("aria-selected", isSelected ? "true" : "false");
+            });
+          }
+
+          function setCustomSelectValue(value) {
+            select.value = value;
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+            refreshCustomSelect();
+            closeCustomSelect(customSelect);
+            trigger.focus();
+          }
+
+          function openCustomSelect() {
+            closeAllCustomSelects(customSelect);
+            wrap.classList.add("open");
+            trigger.setAttribute("aria-expanded", "true");
+            list.setAttribute("aria-hidden", "false");
+            optionsList.tabIndex = -1;
+            options.forEach((item) => item.classList.remove("is-focused"));
+            const selected = options.find((item) =>
+              item.classList.contains("is-selected"),
+            );
+            (selected || options[0]).classList.add("is-focused");
+            optionsList.focus();
+          }
+
+          trigger.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (wrap.classList.contains("open")) {
+              closeCustomSelect(customSelect);
+              return;
+            }
+            openCustomSelect();
+          });
+
+          trigger.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              if (!wrap.classList.contains("open")) openCustomSelect();
+            }
+
+            if (e.key === "Escape") {
+              closeCustomSelect(customSelect);
+            }
+          });
+
+          optionsList.addEventListener("click", (e) => {
+            const item = e.target.closest(".custom-select-option");
+            if (!item) return;
+            setCustomSelectValue(item.dataset.value);
+          });
+
+          optionsList.addEventListener("mousemove", (e) => {
+            const item = e.target.closest(".custom-select-option");
+            if (!item) return;
+            options.forEach((option) =>
+              option.classList.toggle("is-focused", option === item),
+            );
+          });
+
+          optionsList.addEventListener("keydown", (e) => {
+            const focusedIndex = options.findIndex((item) =>
+              item.classList.contains("is-focused"),
+            );
+            let nextIndex = focusedIndex;
+
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              nextIndex =
+                focusedIndex < options.length - 1 ? focusedIndex + 1 : 0;
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              nextIndex =
+                focusedIndex > 0 ? focusedIndex - 1 : options.length - 1;
+            } else if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              if (focusedIndex >= 0) {
+                setCustomSelectValue(options[focusedIndex].dataset.value);
+              }
+              return;
+            } else if (e.key === "Escape") {
+              e.preventDefault();
+              closeCustomSelect(customSelect);
+              trigger.focus();
+              return;
+            } else {
+              return;
+            }
+
+            options.forEach((item, index) => {
+              item.classList.toggle("is-focused", index === nextIndex);
+            });
+          });
+
+          select.addEventListener("change", refreshCustomSelect);
+
+          wrap.insertBefore(trigger, select);
+          wrap.appendChild(list);
+          list.setAttribute("aria-hidden", "true");
+          refreshCustomSelect();
+          trigger.setAttribute("aria-expanded", "false");
+        });
+
+        document.addEventListener("click", (e) => {
+          customSelects.forEach((customSelect) => {
+            if (!customSelect.wrap.contains(e.target)) {
+              closeCustomSelect(customSelect);
+            }
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          customSelects.forEach(closeCustomSelect);
+        });
+      }
+
+      initAutoTextareas();
+      initCustomSelects();
+
+      function setFieldError(field, message) {
+        if (!field) return;
+        clearFieldError(field);
+        field.classList.add("is-invalid");
+        const error = document.createElement("p");
+        error.className = "field-error";
+        error.setAttribute("role", "alert");
+        error.textContent = message;
+        field.appendChild(error);
+      }
+
+      function clearFormErrors() {
+        form.querySelectorAll(".field.is-invalid").forEach(clearFieldError);
+        clearFormError();
+      }
+
+      function validateRequiredFields(scope = form, shouldScroll = true) {
+        let firstInvalidField = null;
+        const nameField = nameInput.closest(".field");
+        const weightField = weightInput.closest(".field");
+        const weightValue = weightInput.value.trim();
+
+        if (scope.contains(nameInput) && !nameInput.value.trim()) {
+          setFieldError(nameField, "This field is required");
+          firstInvalidField ??= nameField;
+        }
+
+        if (scope.contains(weightInput)) {
+          if (!weightValue) {
+            setFieldError(weightField, "This field is required");
+            firstInvalidField ??= weightField;
+          } else if (!/^\d+(\.\d+)?$/.test(weightValue)) {
+            setFieldError(weightField, "Enter a valid weight");
+            firstInvalidField ??= weightField;
+          }
+        }
+
+        if (firstInvalidField) {
+          if (shouldScroll) {
+            firstInvalidField.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          }
+          return false;
+        }
+
+        return true;
+      }
+
+      function validateCurrentStep() {
+        clearFormError();
+        steps[currentStep]
+          .querySelectorAll(".field.is-invalid")
+          .forEach(clearFieldError);
+        return validateRequiredFields(steps[currentStep]);
+      }
+
+      function validateForm() {
+        clearFormErrors();
+        return validateRequiredFields(form);
+      }
+
+      function showStep(index, direction = 1) {
+        currentStep = Math.max(0, Math.min(index, steps.length - 1));
+
+        steps.forEach((step, stepIndex) => {
+          step.classList.toggle("is-active", stepIndex === currentStep);
+          step.classList.toggle(
+            "from-prev",
+            stepIndex === currentStep && direction < 0,
+          );
+        });
+
+        backBtn.disabled = currentStep === 0;
+        const isFinalStep = currentStep === steps.length - 1;
+        nextBtn.hidden = isFinalStep;
+        submitBtn.hidden = !isFinalStep;
+        stepIndicator.textContent = `${currentStep + 1} of ${steps.length}`;
+      }
+
+      nextBtn.addEventListener("click", () => {
+        if (!validateCurrentStep()) return;
+        showStep(currentStep + 1, 1);
+      });
+
+      backBtn.addEventListener("click", () => {
+        showStep(currentStep - 1, -1);
+      });
+
+      showStep(0);
+
+      form.addEventListener("input", (e) => {
+        clearFieldAndFormError(e.target.closest(".field"));
+      });
+
+      form.addEventListener("change", (e) => {
+        clearFieldAndFormError(e.target.closest(".field"));
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (!validateForm()) return;
+
+        submitBtn.disabled = true;
+
+        const data = new FormData(form);
+
+        try {
+          const res = await fetch(form.action, {
+            method: "POST",
+            body: data,
+            headers: { Accept: "application/json" },
+          });
+
+          if (res.ok) {
+            form.classList.add("is-hidden");
+            successMsg.classList.add("is-visible");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            failSubmit(
+              "Something went wrong. Please try again or contact us directly.",
+            );
+          }
+        } catch {
+          failSubmit(
+            "Something went wrong. Please check your connection and try again.",
+          );
+        }
+      });
+    </script>
+  </body>
+</html>
